@@ -2,7 +2,7 @@
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.local.get(["enabled", "delayMs", "maxRetries"], (res) => {
     const defaults = {};
-    if (res.enabled === undefined) defaults.enabled = true;
+    if (res.enabled === undefined) defaults.enabled = false;
     if (res.delayMs === undefined) defaults.delayMs = 5000;
     if (res.maxRetries === undefined) defaults.maxRetries = 0;
     if (Object.keys(defaults).length) chrome.storage.local.set(defaults);

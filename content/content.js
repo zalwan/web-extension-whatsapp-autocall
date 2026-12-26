@@ -117,7 +117,7 @@
     try {
       chrome.storage.local.get(["enabled", "delayMs", "maxRetries"], (res) => {
         if (chrome.runtime.lastError) return;
-        settings.enabled = res.enabled !== false;
+        settings.enabled = res.enabled === true;
         settings.delayMs = typeof res.delayMs === "number" ? res.delayMs : 5000;
         settings.maxRetries = typeof res.maxRetries === "number" ? res.maxRetries : 0;
       });
@@ -269,7 +269,7 @@
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local") return;
       if (changes.enabled) {
-        settings.enabled = changes.enabled.newValue !== false;
+        settings.enabled = changes.enabled.newValue === true;
         if (settings.enabled) manualStop = false;
       }
       if (changes.delayMs) settings.delayMs = changes.delayMs.newValue;

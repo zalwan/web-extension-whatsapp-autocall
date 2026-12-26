@@ -10,7 +10,7 @@
 
   async function load() {
     const res = await chrome.storage.local.get(["enabled", "delayMs", "maxRetries"]);
-    enabled = res.enabled !== false;
+    enabled = res.enabled === true;
     delay = (res.delayMs || 5000) / 1000;
     maxRetries = res.maxRetries || 0;
     await refreshStatus();
