@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build popup
+        run: npm run build
+
+      - name: Package extension
+        run: |
+          rm -rf release
+          mkdir -p release/whatsapp-autocall-extension
+          cp manifest.json release/whatsapp-autocall-extension/
+          cp -r content background icons popup release/whatsapp-autocall-extension/
+          cd release
+          zip -r whatsapp-autocall-extension.zip whatsapp-autocall-extension
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/whatsapp-autocall-extension.zip
+          generate_release_notes: true

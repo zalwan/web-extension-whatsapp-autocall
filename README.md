@@ -30,10 +30,13 @@ npm run build
 ```
 Popup output is in the `popup/` folder.
 
+## Download (Release)
+Download the latest `whatsapp-autocall-extension.zip` from the [Releases](https://github.com/zalwan/web-extension-whatsapp-autocall/releases) page, then extract it.
+
 ## Installation (Brave)
 1. Open `brave://extensions`
 2. Enable "Developer mode".
-3. Click "Load unpacked" -> select this folder.
+3. Click "Load unpacked" -> select the extracted `whatsapp-autocall-extension` folder.
 4. Open https://web.whatsapp.com and log in.
 
 ## Usage
