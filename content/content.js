@@ -31,6 +31,7 @@
   let retryCount = 0;
   let lastCallType = "voice"; // voice | video
   let lastCallButton = null;
+  let manualStop = false;
   let redialTimer = null;
   let lastModalSeenAt = 0;
   let observer = null;
@@ -139,6 +140,7 @@
   function scheduleRedial() {
     clearRedial();
     if (!settings.enabled) return;
+    if (manualStop) return;
     if (settings.maxRetries > 0 && retryCount >= settings.maxRetries) {
       console.log("[WA-AutoRedial] max retries reached, stopping");
       state = "IDLE";
@@ -194,7 +196,7 @@
 
     if (modal) {
       // in call
-      if (state === "IDLE" || state === "COOLDOWN") {
+      if (!manualStop && (state === "IDLE" || state === "COOLDOWN")) {
         const wasCooldown = state === "COOLDOWN";
         state = "CALLING";
         lastModalSeenAt = Date.now();
@@ -233,6 +235,7 @@
     const hay = ((node.getAttribute && node.getAttribute("aria-label")) || "") + " " + (node.innerHTML || "") + " " + (node.outerHTML || "");
     if (/call|audio|video|phone|panggil/i.test(hay)) {
       lastCallButton = node;
+      manualStop = false;
     }
     // voice
     for (const sel of VOICE_CALL_SELECTORS) {
@@ -265,7 +268,10 @@
   try {
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local") return;
-      if (changes.enabled) settings.enabled = changes.enabled.newValue !== false;
+      if (changes.enabled) {
+        settings.enabled = changes.enabled.newValue !== false;
+        if (settings.enabled) manualStop = false;
+      }
       if (changes.delayMs) settings.delayMs = changes.delayMs.newValue;
       if (changes.maxRetries) settings.maxRetries = changes.maxRetries.newValue;
       if (!settings.enabled) {
@@ -287,6 +293,7 @@
         clearRedial();
         state = "IDLE";
         retryCount = 0;
+        manualStop = true;
         notifyPopup();
         sendResponse({ ok: true });
         return true;
