@@ -31,6 +31,9 @@ npm run build
 Popup output is in the `popup/` folder.
 
 ## Download (Release)
+- **Stable versions**: tagged releases (e.g. `v1.0.0`) on the [Releases](https://github.com/zalwan/web-extension-whatsapp-autocall/releases) page.
+- **Latest build**: every push to `main` automatically updates a rolling release named `latest` with the newest zip.
+
 Download the latest `whatsapp-autocall-extension.zip` from the [Releases](https://github.com/zalwan/web-extension-whatsapp-autocall/releases) page, then extract it.
 
 ## Installation (Brave)
